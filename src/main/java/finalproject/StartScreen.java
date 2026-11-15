@@ -41,7 +41,7 @@ public class StartScreen extends Application {
         }
 
         // title
-        Text title = new Text("PRESS START 2P");
+        Text title = new Text("Final Fantasy 1 Rip Off");
         title.setFont(Font.font("TIMES NEW ROMAN", 80));
        //old set cords i think
         // title.setY(120);

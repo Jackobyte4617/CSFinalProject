@@ -1,0 +1,161 @@
+@startuml
+class finalproject.Zombie {
+- {static} int MAXHP
+- {static} int damage
+}
+
+class finalproject.Ogre {
+- {static} int MAXHP
+- {static} int damage
+}
+
+class finalproject.HealthBar {
+- Group bar
+- Rectangle hP
+- Text hPText
+- Creature creature
++ void updateHP(double)
++ Group getDisplay()
+}
+
+
+interface finalproject.Creature {
++ void attack(Creature)
++ void takeDamage(int)
++ boolean isAlive()
++ int getHealth()
++ String getName()
++ int getMAXHP()
++ int getDamage()
+}
+
+class finalproject.Werewolf {
+- {static} int MAXHP
+- {static} int damage
+}
+
+class finalproject.Death {
+- {static} int MAXHP
+- {static} int damage
+}
+
+class finalproject.Pirate {
+- {static} int MAXHP
+- {static} int damage
+}
+
+class finalproject.StarterApp {
+- int currentEnemyIndex
++ void start(Stage)
++ {static} void main(String[])
+}
+
+
+class finalproject.StartScreen {
+- TextField nameBox
+- Label nameBoxLabel
+- {static} int WIDTH
+- {static} int HEIGHT
++ void start(Stage)
++ {static} void main(String[])
+}
+
+
+class finalproject.Dragon {
+- {static} int MAXHP
+- {static} int damage
+}
+
+class finalproject.WorldScreen {
+- Player player
++ void start(Stage)
+- void startBattle(Stage,Enemy)
+- void styleButton(Button)
++ {static} void main(String[])
+}
+
+
+class finalproject.SaveFileHelper {
++ {static} Player loadFile(String)
++ {static} void save(Player)
+}
+
+class finalproject.Player {
+- int hp
+- {static} int MAXHP
+- {static} int DAMAGE
+- String name
+- {static} int numberOfPlayers
++ void attack(Creature)
++ String getName()
++ int getHealth()
++ int getMAXHP()
++ boolean isAlive()
++ void takeDamage(int)
++ int getDamage()
++ boolean run()
++ void getStatus()
+}
+
+
+abstract class finalproject.Enemy {
+- String name
+- int health
+- Label enemyLabel
+- String icon
+- int damage
+- int MAXHP
++ void attack(Creature)
++ void takeDamage(int)
++ boolean isAlive()
++ String getName()
++ int getHealth()
++ int getDamage()
++ int getMAXHP()
++ Label getEnemyLabel()
+}
+
+
+class finalproject.BattleScene {
+~ Player p
+~ boolean ranAway
+~ boolean pAction
+~ Enemy enemy
+- HealthBar hE1
+- HealthBar hP1
+- Text console
+- PauseTransition pause
+- PauseTransition render
+- Button attack
+- Button run
+- {static} String SPRITE_FOLDER
+- {static} int SPRITE_SIZE
+- {static} double LUNGE_DISTANCE
+- Node enemySprite
+- Node playerSprite
++ void start(Stage)
++ {static} void main(String[])
++ void updateScreen(Stage)
+- void enemyAttack(Stage)
+- void animateAttack(Node,Node,double)
+- void playHitReaction(Node,double)
+- String enemySpritePath()
+- Node loadSprite(String,Color)
+}
+
+
+
+
+finalproject.Enemy <|-- finalproject.Zombie
+finalproject.Enemy <|-- finalproject.Ogre
+finalproject.Enemy <|-- finalproject.Werewolf
+finalproject.Enemy <|-- finalproject.Death
+finalproject.Enemy <|-- finalproject.Pirate
+javafx.application.Application <|-- finalproject.StarterApp
+javafx.application.Application <|-- finalproject.StartScreen
+finalproject.Enemy <|-- finalproject.Dragon
+javafx.application.Application <|-- finalproject.WorldScreen
+finalproject.Creature <|.. finalproject.Player
+finalproject.Creature <|.. finalproject.Enemy
+javafx.application.Application <|-- finalproject.BattleScene
+@enduml
